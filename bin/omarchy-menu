@@ -279,6 +279,23 @@ show_install_terminal_menu() {
   esac
 }
 
+#TODO replace icons here for browsers
+#TODO verify these install commands work
+# install uses pacman, aur_install uses yay
+show_install_browser_menu() {
+  case $(menu "Install" "  Chromium\n  Chrome\n  Brave\n  Edge\n  Vivaldi\n  Zen\n  Firefox\n  Opera") in
+  *Chromium*) install "chromium" ;;
+  *Chrome*) aur_install "google-chrome" ;;
+  *Brave*) install "brave-bin" ;;
+  *Edge*) aur_install "microsoft-edge-stable-bin" ;;
+  *Vivaldi*) install "vivaldi" ;;
+  *Zen*) aur_install "zen-browser-bin" ;;
+  *Firefox*) install "firefox" ;;
+  *Opera*) install "opera" ;;
+  *) show_install_menu ;;
+  esac
+}
+
 show_install_ai_menu() {
   ollama_pkg=$(
     (command -v nvidia-smi &>/dev/null && echo ollama-cuda) ||
