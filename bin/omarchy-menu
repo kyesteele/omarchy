@@ -281,17 +281,17 @@ show_install_terminal_menu() {
 
 #TODO replace icons here for browsers
 #TODO verify these install commands work
-# install uses pacman, aur_install uses yay
+#TODO verify default browser  setting commands and its changes
 show_install_browser_menu() {
   case $(menu "Install" "  Chromium\n  Chrome\n  Brave\n  Edge\n  Vivaldi\n  Zen\n  Firefox\n  Opera") in
-  *Chromium*) install "chromium" ;;
-  *Chrome*) aur_install "google-chrome" ;;
-  *Brave*) install "brave-bin" ;;
-  *Edge*) aur_install "microsoft-edge-stable-bin" ;;
-  *Vivaldi*) install "vivaldi" ;;
-  *Zen*) aur_install "zen-browser-bin" ;;
-  *Firefox*) install "firefox" ;;
-  *Opera*) install "opera" ;;
+  *Chromium*) install "chromium"; xdg-settings set default-web-browser chromium.desktop ;;
+  *Chrome*) aur_install "google-chrome"; xdg-settings set default-web-browser google-chrome.desktop ;;
+  *Brave*) install "brave-bin"; xdg-settings set default-web-browser brave-browser.desktop ;;
+  *Edge*) aur_install "microsoft-edge-stable-bin"; xdg-settings set default-web-browser microsoft-edge-stable.desktop ;;
+  *Vivaldi*) install "vivaldi"; xdg-settings set default-web-browser vivaldi.desktop ;;
+  *Zen*) aur_install "zen-browser-bin"; xdg-settings set default-web-browser zen-browser-bin.desktop ;;
+  *Firefox*) install "firefox"; xdg-settings set default-web-browser firefox.desktop ;;
+  *Opera*) install "opera"; xdg-settings set default-web-browser opera.desktop ;;
   *) show_install_menu ;;
   esac
 }
